@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three coordinates include all residues, including zero. Neither setting is restricted to a unit. The nonzero index in the paper is the Fourier summation index and does not restrict a vertex coordinate.",
+      "clause": "vertex-labels-and-outcome",
+      "conclusion": "The Fourier weight in equation Seventy-One selects outcome exponents whose sum is the negative product of the two settings. Equation Eight splits each selected eigenspace into seven product rays, so the interface has three hundred forty-three labels.",
+      "definitions": "The product of three copies of the field with seven elements is indexed in Lean by the first, second-first and second-second projections. Bob’s outcome is the negative product of the two settings minus Alice’s outcome.",
+      "dependencies": "Equation One fixes the primitive root. Equations Seven and Eight give the projection decomposition. Equations Sixty-Seven and Seventy-One fix the observable phases and sign of the selected outcome.",
+      "hypotheses": "The source works at prime local dimension in Section Two, and equation Seventy-One specializes to two systems of local dimension seven. There is no dimension variable in this target.",
+      "nonvacuity": "The field product contains the all-zero label, and equation Eight yields a nonzero rank-one product projector for every choice of label.",
+      "quantifiers": "Every choice of Alice setting, Bob setting and Alice outcome modulo seven gives one label. Bob’s outcome is determined by that triple.",
+      "scope_and_credit": "Howard, Brennan and Vala supply the operator and projector construction. Lean uses its coordinate model, so the phases and operators are explanatory source data rather than additional hypotheses in the optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A label is never adjacent to itself. At fixed settings a distinct Alice outcome forces a distinct Bob outcome, so both branches can hold without defining two edges. If both settings differ, neither branch holds.",
+      "clause": "orthogonality-edges",
+      "conclusion": "The product ray has zero overlap precisely when at least one local factor has zero overlap. Distinct labels give distinct projectors, so the resulting edge rule describes the graph itself.",
+      "definitions": "Alice’s branch requires equal Alice settings and unequal Alice outcomes. Bob’s branch requires equal Bob settings and unequal induced Bob outcomes. The branches are joined by inclusive disjunction.",
+      "dependencies": "The fixed regularity source establishes the local overlap facts at lines 574 through 599 and the product criterion and injectivity at lines 678 through 720. Neither theorem is needed as an import in the frozen target.",
+      "hypotheses": "Projectors within a local measurement basis are orthogonal at distinct outcomes. Distinct local bases are mutually unbiased, so all cross-basis overlaps are nonzero.",
+      "nonvacuity": "The all-zero label and the label with both settings zero and Alice outcome one are distinct and adjacent, so the edge restriction has concrete instances.",
+      "quantifiers": "The equivalence describes adjacency for every ordered pair of labels in the same finite vertex set, including pairs later ruled out by irreflexivity.",
+      "scope_and_credit": "The edge equivalence models the authors’ orthogonality graph. The separate regularity theorem uses this equivalence to count neighbors. Counting them supplies no optimization bound or maximizing matrix by itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero test vector is allowed and gives equality. Singular matrices are allowed. The quantifier includes arbitrary real test vectors, including vectors with mixed signs.",
+      "clause": "real-symmetric-positive-semidefinite",
+      "conclusion": "These two conjuncts express precisely real symmetric positive semidefiniteness and therefore give the standard real semidefinite program for the invariant in Section Two.",
+      "definitions": "A curried function of two vertices represents a real matrix. Symmetry compares reversed entries. The two nested finite sums compute the quadratic form of a real test vector.",
+      "dependencies": "The ordered real field and the finite sum over the vertex set supply the quadratic form semantics. A complex Hermitian feasible matrix in the graph SDP can also be replaced by its real part without changing the real objective or trace.",
+      "hypotheses": "Symmetry and nonnegativity of the quadratic form are conjoined for the same matrix. There is no requirement of strictly positive eigenvalues or of nonnegative entries off the diagonal.",
+      "nonvacuity": "The normalized identity matrix is real symmetric and its quadratic form is a nonnegative multiple of the sum of squares, so these constraints allow feasible witnesses.",
+      "quantifiers": "For any feasible value there must be one real matrix, symmetric for all index pairs and satisfying the quadratic inequality for every real-valued function on the vertex set.",
+      "scope_and_credit": "The paper describes the graph quantity with freedom over representations and states. This standard matrix expression represents that invariant without restricting the search to the displayed stabilizer projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No pair on the diagonal is an edge. Nonedges can carry either zero or nonzero entries subject to the full feasibility conditions. The implication makes no converse assertion.",
+      "clause": "unit-trace-and-edge-zeros",
+      "conclusion": "Lean imposes normalization and the edge equalities with the same direction and domain as the manuscript and thus retains all the prescribed feasible matrices.",
+      "definitions": "The trace is the sum of diagonal entries. The edge test is the disjunction from the graph definition. Zeros at adjacent ordered pairs express the same condition as zeros at unordered edges for a symmetric matrix.",
+      "dependencies": "This part uses the finite indexing and the verified symmetry and irreflexivity of the explicit edge rule. It is independent of the degree formula.",
+      "hypotheses": "The trace is exactly one. Entries on edges of the orthogonality graph itself must vanish. The manuscript uses the graph without taking its complement.",
+      "nonvacuity": "Divide the identity by three hundred forty-three. Its trace is one and all distinct off-diagonal entries vanish, including every entry on an edge.",
+      "quantifiers": "One trace equality is imposed on each feasible matrix. For every vertex pair an edge implies a zero entry in that same matrix.",
+      "scope_and_credit": "The convention follows the graph invariant used by the original authors. Trace normalization and edge zeros are the constraints of the standard graph-side semidefinite program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace-one diagonal contributes one. Off-diagonal terms occur in both orientations as prescribed by the double sum, so no factor of two is removed.",
+      "clause": "all-entries-objective",
+      "conclusion": "The real in the set defined by Lean is the same all-entries objective as in the manuscript. The program maximizes that real objective.",
+      "definitions": "The objective is the sum over all ordered pairs of vertices. Both nested sums use the full finite index type, including diagonal positions.",
+      "dependencies": "Finite-sum indexing and real addition suffice to express the objective. No eigenvalue of the fixed physical projector sum enters the definition.",
+      "hypotheses": "The equality to the objective is imposed on exactly the matrix witnessing symmetry, positive semidefiniteness, trace one and edge zeros.",
+      "nonvacuity": "The normalized identity has objective one. This provides a witnessed value in the optimization set independently of the proposed optimum.",
+      "quantifiers": "The real value belongs to the feasible objective set when some real matrix satisfies all feasibility conditions and sums to that value.",
+      "scope_and_credit": "The objective evaluates the standard Lovász graph parameter. The separate number printed in the stabilizer eigenvalue column of Table Five refers to a particular projector realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An upper bound alone would leave attainment unproved. A feasible witness alone would leave optimality unproved. Lean requires both using the usual real order and its nonstrict upper bound.",
+      "clause": "exact-maximum-and-attainment",
+      "conclusion": "The greatest element is seven times the sum of seven and the principal square root of seven, divided by two. This is the affirmative equality direction and certifies sharpness.",
+      "definitions": "IsGreatest requires membership of the indicated real in the objective set and an upper bound on the whole set. The square root is the principal real square root.",
+      "dependencies": "The independently supplied written certificate has a section for the upper bound and one for an attaining matrix. The frozen proposition itself imports Mathlib and states both obligations without assuming that certificate.",
+      "hypotheses": "The proposition concerns precisely the single dimension-seven graph and the feasible set specified in the preceding rows. The source’s open entry imposes no regularity hypothesis on the feasible matrix.",
+      "nonvacuity": "The normalized identity already witnesses feasibility. Attainment at the specified value remains a stronger obligation for the proposed exact-evaluation proof.",
+      "quantifiers": "There must be a feasible matrix attaining the displayed value. Every feasible objective value must be at most that same real number.",
+      "scope_and_credit": "Page Seventeen after equation Seventy-One and Table Five explicitly single out the seven-dimensional missing entry. The source authors posed the evaluation. The exact value is supplied in the accompanying calculation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "69c6f98f0c0bf1166cdda0c5d48138608ee9345edde66f5e5e7611643011aa0d",
+  "repository": "lean4human/L4H-20261211-042209-4DF5-SevenDimensionalChshGraphLovaszTheta",
+  "reviewer_operation": "site-review-c0_Q4ATAtTQjCvIoB5hsBDNffD9A5_uniGiHQfFw0fs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six rows jointly cover the entire fixed question. Equations One, Eight, Sixty-Seven and Seventy-One identify all labels and the selected outcomes. Distinct product projectors and the orthogonality criterion identify every edge. The four semidefinite feasibility conditions and the objective agree with the graph invariant in Section Two and Table Five. IsGreatest expresses attainment and a bound over all feasible values, so it certifies the exact number requested after equation Seventy-One. Other graph parameters and the adjacent all-prime regularity conjecture are outside this separately stated question.",
+  "source_digest": "006d72475ba1ea38fd847032f243702197a4c17b7bc9ec91c491c1549c40a3ac",
+  "target_id": "proposition"
+}
