@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the vertex set $V=\\mathbb{F}_7^3$. A vertex $v=(j,k,a)$ labels the tensor product of the spectral projectors of Alice's observable $A_j$ and Bob's observable $B_k$ with eigenvalues $\\omega^a$ and $\\omega^{b(v)}$, where $\\omega=\\exp(2\\pi i/7)$ and $b(v)=-jk-a$. The observables are those in equation 67 of the source.",
+      "id": "vertex-labels-and-outcome",
+      "lean_fragment": "  let V := ZMod 7 × ZMod 7 × ZMod 7\n  let bobOutcome : V → ZMod 7 := fun v => -(v.1 * v.2.1) - v.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projectors are distinct, and adjacency is orthogonality of their ranges. In these coordinates, $v=(j,k,a)$ and $w=(j',k',a')$ are adjacent exactly when\n$$\n(j=j'\\ \\land\\ a\\ne a')\\ \\lor\\ (k=k'\\ \\land\\ b(v)\\ne b(w)).\n$$",
+      "id": "orthogonality-edges",
+      "lean_fragment": "  let adjacent : V → V → Prop := fun v w =>\n    (v.1 = w.1 ∧ v.2.2 ≠ w.2.2) ∨\n    (v.2.1 = w.2.1 ∧ bobOutcome v ≠ bobOutcome w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M\\in\\mathbb{R}^{V\\times V},\\ M=M^{\\mathsf T}\\succeq0",
+      "id": "real-symmetric-positive-semidefinite",
+      "lean_fragment": "∃ M : V → V → ℝ,\n      (∀ v w, M v w = M w v) ∧\n      (∀ x : V → ℝ, 0 ≤ sumVertices (fun v =>\n        sumVertices (fun w => x v * M v w * x w)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{tr}M=1,\\ M_{vw}=0\\ \\text{for all }vw\\in E(G)",
+      "id": "unit-trace-and-edge-zeros",
+      "lean_fragment": "sumVertices (fun v => M v v) = 1 ∧\n      (∀ v w, adjacent v w → M v w = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\vartheta(G)=\\max\\left\\{\\sum_{v,w\\in V}M_{vw}\\ \\middle|\\ M\\in\\mathbb{R}^{V\\times V}",
+      "id": "all-entries-objective",
+      "lean_fragment": "t = sumVertices (fun v => sumVertices (fun w => M v w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact Lovász theta number of the 343-vertex CHSH orthogonality graph constructed by Howard, Brennan and Vala for two seven-level systems. The formal target asks for a certificate of the exact value $\\frac{7}{2}(7+\\sqrt{7})$, obtained by matching upper and lower bounds for the semidefinite program.",
+      "id": "exact-maximum-and-attainment",
+      "lean_fragment": "  IsGreatest\n    {t : ℝ | ∃ M : V → V → ℝ,\n      (∀ v w, M v w = M w v) ∧\n      (∀ x : V → ℝ, 0 ≤ sumVertices (fun v =>\n        sumVertices (fun w => x v * M v w * x w))) ∧\n      sumVertices (fun v => M v v) = 1 ∧\n      (∀ v w, adjacent v w → M v w = 0) ∧\n      t = sumVertices (fun v => sumVertices (fun w => M v w))}\n    ((7 : ℝ) * (7 + Real.sqrt 7) / 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed02e9a42fa3eeb88d5320063c81fb8f62b19152",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the graph on three hundred forty-three vertices and asserts an attained optimum for its trace-one semidefinite program. The proposed value is half of seven times the sum of seven and the square root of seven.",
+      "credit": "Mark Howard, Eoin Brennan and Jiri Vala constructed the graph and recorded the missing value in the first arXiv version of Quantum Contextuality with Stabilizer States. The exact value comes from the accompanying semidefinite calculation.",
+      "motivation": "The original paper leaves a blank for the Lovász theta number of the orthogonality graph built from two seven-level systems. This number measures the largest quantum value when the orthogonal representation and state are free to vary.",
+      "statement": "Determine the exact Lovász theta number of the 343-vertex CHSH orthogonality graph constructed by Howard, Brennan and Vala for two seven-level systems. The formal target asks for a certificate of the exact value $\\frac{7}{2}(7+\\sqrt{7})$, obtained by matching upper and lower bounds for the semidefinite program.",
+      "title": "Lovász theta number of the seven-dimensional CHSH orthogonality graph"
+    },
+    "zh": {
+      "contribution": "形式化固定三百四十三个顶点及迹为一的半定规划，要求证明其最优值能达到。所给数值是七与七的平方根之和乘以七后除以二。",
+      "credit": "马克·霍华德、欧因·布伦南和伊日·瓦拉构造了该图，并在论文的首个预印本版本中记录了缺值。所给精确值来自随附的半定规划计算。",
+      "motivation": "原论文留下了由两个七能级系统构造的正交图的洛瓦兹西塔数缺值。这个图参数刻画允许自由选择正交表示和量子态时所能达到的最大量子值。",
+      "statement": "求 Howard、Brennan 与 Vala 由两个七能级系统构造的 343 顶点 CHSH 正交图的 Lovász theta 数的精确值。半定规划的上下界相合，给出精确值 $\\frac{7}{2}(7+\\sqrt{7})$。形式化目标是证明这一等式。",
+      "title": "七维 CHSH 正交图的 Lovász theta 数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042209-4DF5-SevenDimensionalChshGraphLovaszTheta",
+  "review_scope": {
+    "boundary_cases": "The graph is undirected and has no loops. Both edge orientations satisfy the same zero condition. Positive semidefiniteness permits equality in the quadratic form, and the maximum statement requires actual attainment.",
+    "correspondence": {
+      "conclusion": "The claimed greatest feasible objective is seven times the sum of seven and its square root, divided by two. The claim includes existence of an attaining matrix and the universal upper bound.",
+      "correspondence": "The fixed paper supplies the orthogonal projector graph and the missing invariant. The two numerical obligations in Lean express exactly the equality needed to fill that entry. An independent written semidefinite certificate supplies the proposed value.",
+      "definitions": "The normalized product projectors are identified by the two settings and Alice’s outcome, with Bob’s outcome determined by the Fourier selection rule. The graph edges encode orthogonality of these projectors. The invariant uses the trace-one formulation of the standard edge-zero semidefinite program.",
+      "hypotheses": "The graph is fixed at prime local dimension seven. The objective set ranges over all real matrices on its vertices with symmetry, nonnegative quadratic form, unit trace and zeros on graph edges.",
+      "reviewer": "site-review-c0_Q4ATAtTQjCvIoB5hsBDNffD9A5_uniGiHQfFw0fs",
+      "scope": "This is the separately recorded dimension-seven entry. The all-prime regularity conjecture and the other parameter questions in Table Five have separate proof obligations.",
+      "source_statement": "In Section Three, subsection Two of the first arXiv version, the paragraph after equation Seventy-One records the uncomputed Lovász theta number at local dimension seven. Table Five singles out the same value with a question mark."
+    },
+    "dependencies": "The formal target uses Mathlib for the field of residues, finite sums, real order and square root. The paper’s projector decomposition and the fixed overlap comparison justify the coordinate graph as an external source correspondence.",
+    "domains": "Vertex labels range over all triples in the field with seven elements. The matrix entries, test vector entries and candidate objective values are real.",
+    "nonvacuity": "The vertex set has three hundred forty-three elements. The identity matrix divided by that number is feasible, with unit trace and zero off-diagonal entries. An optimal witness must still attain the specified value.",
+    "preparer": "site-publication-ed02e9a42fa3eeb88d5320063c81fb8f62b19152",
+    "reviewer": "site-review-c0_Q4ATAtTQjCvIoB5hsBDNffD9A5_uniGiHQfFw0fs",
+    "source_sha256": "006d72475ba1ea38fd847032f243702197a4c17b7bc9ec91c491c1549c40a3ac",
+    "target_digest": "49b51c0472e558b307495a64c773470d2818669795c0bfb2acf2db1af7a29a95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark Howard",
+      "Eoin Brennan",
+      "Jiri Vala"
+    ],
+    "locator": "First arXiv version, Section 3.2, page 17, paragraph immediately after equation 71, and Table 5, page 18, Lovász theta column in the row for dimension seven.",
+    "path": "README.md",
+    "prior_credit": "Howard, Brennan and Vala constructed the graph and recorded this value as undetermined in their article. The accompanying audit derives the exact value by matching semidefinite bounds.",
+    "revision": "ed02e9a42fa3eeb88d5320063c81fb8f62b19152",
+    "sha256": "006d72475ba1ea38fd847032f243702197a4c17b7bc9ec91c491c1549c40a3ac"
+  },
+  "source_digest": "006d72475ba1ea38fd847032f243702197a4c17b7bc9ec91c491c1549c40a3ac",
+  "sources": {
+    "README.md": {
+      "sha256": "006d72475ba1ea38fd847032f243702197a4c17b7bc9ec91c491c1549c40a3ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let V := ZMod 7 × ZMod 7 × ZMod 7\n  let bobOutcome : V → ZMod 7 := fun v => -(v.1 * v.2.1) - v.2.2\n  let adjacent : V → V → Prop := fun v w =>\n    (v.1 = w.1 ∧ v.2.2 ≠ w.2.2) ∨\n    (v.2.1 = w.2.1 ∧ bobOutcome v ≠ bobOutcome w)\n  let sumVertices : (V → ℝ) → ℝ := fun f => Finset.univ.sum f\n  IsGreatest\n    {t : ℝ | ∃ M : V → V → ℝ,\n      (∀ v w, M v w = M w v) ∧\n      (∀ x : V → ℝ, 0 ≤ sumVertices (fun v =>\n        sumVertices (fun w => x v * M v w * x w))) ∧\n      sumVertices (fun v => M v v) = 1 ∧\n      (∀ v w, adjacent v w → M v w = 0) ∧\n      t = sumVertices (fun v => sumVertices (fun w => M v w))}\n    ((7 : ℝ) * (7 + Real.sqrt 7) / 2)\n",
+    "state": "preparing",
+    "target_digest": "49b51c0472e558b307495a64c773470d2818669795c0bfb2acf2db1af7a29a95"
+  },
+  "target_id": "proposition"
+}
