@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042209-4DF5-SevenDimensionalChshGraphLovaszTheta",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact Lovász theta number of the 343-vertex CHSH orthogonality graph constructed by Howard, Brennan and Vala for two seven-level systems. The formal target asks for a certificate of the exact value $\\frac{7}{2}(7+\\sqrt{7})$, obtained by matching upper and lower bounds for the semidefinite program.",
+          "title": "Lovász theta number of the seven-dimensional CHSH orthogonality graph",
+          "value": "An exact value completes the dimension-seven entry for the graph invariant that controls the largest quantum value when the orthogonal representation may vary."
+        },
+        "zh": {
+          "statement": "求 Howard、Brennan 与 Vala 由两个七能级系统构造的 343 顶点 CHSH 正交图的 Lovász theta 数的精确值。半定规划的上下界相合，给出精确值 $\\frac{7}{2}(7+\\sqrt{7})$。形式化目标是证明这一等式。",
+          "title": "七维 CHSH 正交图的 Lovász theta 数",
+          "value": "精确求值补齐原文表格中的七维条目，也确定了允许改变正交表示时可达到的最大量子值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark Howard",
+          "Eoin Brennan",
+          "Jiri Vala"
+        ],
+        "locator": "First arXiv version, Section 3.2, page 17, paragraph immediately after equation 71, and Table 5, page 18, Lovász theta column in the row for dimension seven.",
+        "path": "README.md",
+        "prior_credit": "Howard, Brennan and Vala constructed the graph and recorded this value as undetermined in their article. The accompanying audit derives the exact value by matching semidefinite bounds.",
+        "revision": "ed02e9a42fa3eeb88d5320063c81fb8f62b19152",
+        "sha256": "006d72475ba1ea38fd847032f243702197a4c17b7bc9ec91c491c1549c40a3ac"
+      },
+      "state": "preparing",
+      "target_digest": "49b51c0472e558b307495a64c773470d2818669795c0bfb2acf2db1af7a29a95"
+    }
+  }
 }
